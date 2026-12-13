@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 3 English Quiz | Mr. Mohamed Hussein</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 50%, #fff7ed 100%);
+    }
+    .arabic-font {
+      font-family: 'Cairo', sans-serif;
+    }
+    .option-card input:focus-visible + label { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .option-card label:hover { border-color: #818cf8; }
+    .option-card input:checked + label {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 text-slate-800">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Teacher Header Card -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-6 md:p-8 text-white shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <div class="relative">
+            <img 
+              id="teacherPhoto"
+              src="mr-mohamed.png" 
+              onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Mohamed+Hussein&background=ffffff&color=4f46e5&size=200&bold=true';"
+              alt="Mr. Mohamed Hussein"
+              class="w-24 h-24 rounded-full object-cover border-4 border-white/80 shadow-lg bg-white"
+            />
+            <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-400 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wider uppercase mb-2">
+              Grade 3 — Interactive Test
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+              Mr. Mohamed Hussein
+            </h1>
+            <p class="text-indigo-100 text-sm md:text-base mt-1 font-medium">
+              Primary 3 — English Quiz & Instant Mistake Review
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center sm:items-end gap-2 bg-white/15 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/25">
+          <span class="text-xs text-indigo-100 uppercase tracking-wider">Contact & WhatsApp</span>
+          <a href="tel:01225909390" class="text-lg md:text-xl font-bold tracking-wide flex items-center gap-2 hover:text-amber-200 transition">
+            <span>📞</span>
+            <span>01225909390</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Optional Name & Total Score Bar -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">🎓</span>
+        <div class="flex-1">
+          <label for="studentNameInput" class="block text-xs text-slate-400 font-semibold uppercase">Student Name (Optional)</label>
+          <input 
+            type="text" 
+            id="studentNameInput" 
+            placeholder="Enter student name..." 
+            class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-semibold text-slate-800"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">
+          Auto Score: 24 Points
+        </span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100">
+      <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+        <span>Progress</span><span id="progressText">0 / 23 answered</span>
+      </div>
+      <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+        <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quizForm" class="space-y-8">
+
+      <!-- QUESTION 1: Read and complete the text with the words in the box -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-emerald-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center shadow">1</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read and complete the text with the words in the box.
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">country</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">energy</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">oil</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">healthy</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">race</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg leading-relaxed bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            Younis is an athlete. He wants to have a
+            <select id="q1_1" name="q1_1" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(1) Choose...</option>
+              <option value="country">country</option>
+              <option value="energy">energy</option>
+              <option value="oil">oil</option>
+              <option value="healthy">healthy</option>
+              <option value="race">race</option>
+            </select>
+            diet. He lives in a hot
+            <select id="q1_2" name="q1_2" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(2) Choose...</option>
+              <option value="country">country</option>
+              <option value="energy">energy</option>
+              <option value="oil">oil</option>
+              <option value="healthy">healthy</option>
+              <option value="race">race</option>
+            </select>
+            and he does a lot of exercise. He is going to do a
+            <select id="q1_3" name="q1_3" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(3) Choose...</option>
+              <option value="country">country</option>
+              <option value="energy">energy</option>
+              <option value="oil">oil</option>
+              <option value="healthy">healthy</option>
+              <option value="race">race</option>
+            </select>
+            tomorrow, so he needs lots of energy. He eats carbohydrates because they give us
+            <select id="q1_4" name="q1_4" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(4) Choose...</option>
+              <option value="country">country</option>
+              <option value="energy">energy</option>
+              <option value="oil">oil</option>
+              <option value="healthy">healthy</option>
+              <option value="race">race</option>
+            </select>
+            .
+          </p>
+        </div>
+      </section>
+
+      <!-- QUESTION 2: Reading Comprehension -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-sky-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center shadow">2</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read the following text and answer the questions below.
+          </h2>
+        </div>
+
+        <div class="bg-sky-50 border-l-4 border-sky-500 p-5 rounded-2xl text-slate-700 leading-relaxed text-base md:text-lg mb-6">
+          "I'm Aya. I always have fruit at breakfast – an apple or a banana. Fruit is delicious. There are lots of vitamins in fruit, and there is fiber, too! Vitamins are nutrients in some foods. They're good for all parts of our body, and they make us strong. We should eat lots of fruit to get the vitamins we need."
+        </div>
+
+        <h3 class="font-bold text-sky-700 text-lg mb-4">A. Choose the correct answer from a, b or c:</h3>
+        <div class="space-y-6 mb-8">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. Fruits are ...................</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q2_1_a" name="q2_1" value="a" class="sr-only" required><label for="q2_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. delicious</label></div>
+              <div class="option-card"><input type="radio" id="q2_1_b" name="q2_1" value="b" class="sr-only"><label for="q2_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. ugly</label></div>
+              <div class="option-card"><input type="radio" id="q2_1_c" name="q2_1" value="c" class="sr-only"><label for="q2_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. bad</label></div>
+            </div>
+          </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. There are lots of fiber in ...................</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q2_2_a" name="q2_2" value="a" class="sr-only" required><label for="q2_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. butter</label></div>
+              <div class="option-card"><input type="radio" id="q2_2_b" name="q2_2" value="b" class="sr-only"><label for="q2_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. rice</label></div>
+              <div class="option-card"><input type="radio" id="q2_2_c" name="q2_2" value="c" class="sr-only"><label for="q2_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. fruit</label></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-sky-700 text-lg mb-4">B. Answer the following questions:</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_3" class="block font-bold text-slate-800 mb-2">3. What are vitamins?</label>
+            <input type="text" id="q2_3" name="q2_3" required placeholder="Write your answer..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_4" class="block font-bold text-slate-800 mb-2">4. What does Aya have at breakfast?</label>
+            <input type="text" id="q2_4" name="q2_4" required placeholder="Write your answer..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_5" class="block font-bold text-slate-800 mb-2">5. Why are vitamins important?</label>
+            <input type="text" id="q2_5" name="q2_5" required placeholder="Write your answer..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_6" class="block font-bold text-slate-800 mb-2">6. How can we get the vitamins we need?</label>
+            <input type="text" id="q2_6" name="q2_6" required placeholder="Write your answer..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 3: Choose the correct answer -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-purple-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center shadow">3</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Choose the correct answer from a, b or c.
+          </h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. You ................... eat healthy food.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_1_a" name="q3_1" value="a" class="sr-only" required><label for="q3_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. should</label></div>
+              <div class="option-card"><input type="radio" id="q3_1_b" name="q3_1" value="b" class="sr-only"><label for="q3_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. shouldn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_1_c" name="q3_1" value="c" class="sr-only"><label for="q3_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. can't</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. We ................... eat too much sugar.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_2_a" name="q3_2" value="a" class="sr-only" required><label for="q3_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. doesn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_2_b" name="q3_2" value="b" class="sr-only"><label for="q3_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. shouldn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_2_c" name="q3_2" value="c" class="sr-only"><label for="q3_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. weren't</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">3. ................... I drink water?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_3_a" name="q3_3" value="a" class="sr-only" required><label for="q3_3_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. Should</label></div>
+              <div class="option-card"><input type="radio" id="q3_3_b" name="q3_3" value="b" class="sr-only"><label for="q3_3_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. Does</label></div>
+              <div class="option-card"><input type="radio" id="q3_3_c" name="q3_3" value="c" class="sr-only"><label for="q3_3_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. Is</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">4. Should they ................... the uniform?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_4_a" name="q3_4" value="a" class="sr-only" required><label for="q3_4_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. wears</label></div>
+              <div class="option-card"><input type="radio" id="q3_4_b" name="q3_4" value="b" class="sr-only"><label for="q3_4_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. to wear</label></div>
+              <div class="option-card"><input type="radio" id="q3_4_c" name="q3_4" value="c" class="sr-only"><label for="q3_4_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. wear</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">5. You should ................... hard.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_5_a" name="q3_5" value="a" class="sr-only" required><label for="q3_5_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. study</label></div>
+              <div class="option-card"><input type="radio" id="q3_5_b" name="q3_5" value="b" class="sr-only"><label for="q3_5_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. studies</label></div>
+              <div class="option-card"><input type="radio" id="q3_5_c" name="q3_5" value="c" class="sr-only"><label for="q3_5_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. studying</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">6. She ................... take a break.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_6_a" name="q3_6" value="a" class="sr-only" required><label for="q3_6_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. am</label></div>
+              <div class="option-card"><input type="radio" id="q3_6_b" name="q3_6" value="b" class="sr-only"><label for="q3_6_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. shouldn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_6_c" name="q3_6" value="c" class="sr-only"><label for="q3_6_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. should</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">7. You should ................... to your teacher.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_7_a" name="q3_7" value="a" class="sr-only" required><label for="q3_7_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. listen</label></div>
+              <div class="option-card"><input type="radio" id="q3_7_b" name="q3_7" value="b" class="sr-only"><label for="q3_7_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. listens</label></div>
+              <div class="option-card"><input type="radio" id="q3_7_c" name="q3_7" value="c" class="sr-only"><label for="q3_7_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. listening</label></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">8. I ................... play all night.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q3_8_a" name="q3_8" value="a" class="sr-only" required><label for="q3_8_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. should</label></div>
+              <div class="option-card"><input type="radio" id="q3_8_b" name="q3_8" value="b" class="sr-only"><label for="q3_8_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. shouldn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_8_c" name="q3_8" value="c" class="sr-only"><label for="q3_8_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. must</label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- QUESTION 4: Read, order and write -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-amber-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shadow">4</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read, order and write.
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">1. good – is – bones – our – <span class="underline decoration-amber-500 decoration-2">Calcium</span> – for.</p>
+            <input type="text" id="q4_1" name="q4_1" required placeholder="Type the correct sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">2. lots of – <span class="underline decoration-amber-500 decoration-2">Should</span> – eat – she – candies ?</p>
+            <input type="text" id="q4_2" name="q4_2" required placeholder="Type the correct sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">3. there – vitamins – <span class="underline decoration-amber-500 decoration-2">Are</span> – eggs – in ?</p>
+            <input type="text" id="q4_3" name="q4_3" required placeholder="Type the correct sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">4. protein – <span class="underline decoration-amber-500 decoration-2">We</span> – to – need – grow.</p>
+            <input type="text" id="q4_4" name="q4_4" required placeholder="Type the correct sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 5: Paragraph writing -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-pink-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-pink-600 text-white font-extrabold flex items-center justify-center shadow">5</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Write a paragraph of about (20 words) 3 – 4 sentences using guiding elements.
+          </h2>
+        </div>
+
+        <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-extrabold text-pink-800 text-base">"Nutrients in food"</span>
+          <div class="flex flex-wrap gap-2 text-sm font-bold text-pink-700">
+            <span class="px-3 py-1 rounded-xl bg-white border border-pink-200">• fiber</span>
+            <span class="px-3 py-1 rounded-xl bg-white border border-pink-200">• protein</span>
+            <span class="px-3 py-1 rounded-xl bg-white border border-pink-200">• fats</span>
+          </div>
+        </div>
+
+        <textarea id="q5_paragraph" name="q5_paragraph" rows="4" required placeholder="Write 3 - 4 sentences about Nutrients in food..." class="w-full p-4 rounded-2xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none bg-white text-base"></textarea>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <button type="submit" id="submitBtn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-extrabold text-lg shadow-xl hover:opacity-95 transition transform hover:-translate-y-0.5 cursor-pointer">
+          Submit & Review Mistakes 🚀
+        </button>
+        <p class="text-sm text-slate-500 arabic-font">سيظهر لك تصحيح الأخطاء والإجابات النموذجية مباشرة هنا</p>
+      </div>
+    </form>
+
+    <!-- Independent Result & Mistake Review Section -->
+    <div id="resultBox" class="hidden rounded-3xl bg-white p-6 md:p-8 shadow-2xl border-4 border-emerald-400 space-y-6">
+      <div class="text-center space-y-2 border-b border-slate-100 pb-6">
+        <div id="resultEmoji" class="text-5xl">🏆</div>
+        <div id="resultStars" class="text-2xl tracking-widest"></div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Quiz Result & Mistake Review</h2>
+        <p id="studentSummaryName" class="text-slate-600 font-semibold"></p>
+        <p id="scoreText" class="text-3xl font-black text-indigo-600"></p>
+        <p id="resultMsg" class="text-slate-700 font-semibold"></p>
+        <p id="resultStats" class="text-sm text-slate-500 font-semibold"></p>
+      </div>
+
+      <div>
+        <h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-4 arabic-font">مراجعة الإجابات وتصحيح الأخطاء:</h3>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+
+      <div id="paragraphReviewBox" class="p-4 rounded-2xl bg-pink-50/70 border-2 border-pink-200 space-y-2">
+        <p class="font-extrabold text-pink-800">Q5. Paragraph ("Nutrients in food") — Your Written Text:</p>
+        <p id="paragraphOutput" class="text-slate-800 whitespace-pre-line font-medium"></p>
+        <p class="text-sm text-pink-800 font-semibold pt-2 border-t border-pink-200">Model answer: Food has many nutrients. Fiber helps our stomach. Protein helps us grow and fats give us energy.</p>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <button 
+          type="button" 
+          id="retryBtn" 
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-lg hover:opacity-95 transition cursor-pointer"
+        >
+          Try Quiz Again 🔄
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function normalizeText(str) {
+      return String(str || '').toLowerCase()
+        .replace(/[?.!,;:"'’‘`]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function getCheckedRadioValue(name) {
+      const c = document.querySelector('input[name="' + name + '"]:checked');
+      return c ? c.value : '';
+    }
+    const choiceLabels = {
+      q2_1: { a: 'a. delicious', b: 'b. ugly', c: 'c. bad' },
+      q2_2: { a: 'a. butter', b: 'b. rice', c: 'c. fruit' },
+      q3_1: { a: 'a. should', b: "b. shouldn't", c: "c. can't" },
+      q3_2: { a: "a. doesn't", b: "b. shouldn't", c: "c. weren't" },
+      q3_3: { a: 'a. Should', b: 'b. Does', c: 'c. Is' },
+      q3_4: { a: 'a. wears', b: 'b. to wear', c: 'c. wear' },
+      q3_5: { a: 'a. study', b: 'b. studies', c: 'c. studying' },
+      q3_6: { a: 'a. am', b: "b. shouldn't", c: 'c. should' },
+      q3_7: { a: 'a. listen', b: 'b. listens', c: 'c. listening' },
+      q3_8: { a: 'a. should', b: "b. shouldn't", c: 'c. must' }
+    };
+
+    const quizForm = document.getElementById('quizForm');
+    const resultBox = document.getElementById('resultBox');
+    const reviewList = document.getElementById('reviewList');
+    const scoreText = document.getElementById('scoreText');
+    const studentSummaryName = document.getElementById('studentSummaryName');
+    const paragraphOutput = document.getElementById('paragraphOutput');
+    const retryBtn = document.getElementById('retryBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const TOTAL = 24;
+
+    const radioNames = ['q2_1','q2_2','q3_1','q3_2','q3_3','q3_4','q3_5','q3_6','q3_7','q3_8'];
+    const fieldIds = ['q1_1','q1_2','q1_3','q1_4','q2_3','q2_4','q2_5','q2_6','q4_1','q4_2','q4_3','q4_4','q5_paragraph'];
+    function updateProgress() {
+      let n = radioNames.filter(function(x){ return getCheckedRadioValue(x); }).length;
+      n += fieldIds.filter(function(x){ return document.getElementById(x).value.trim(); }).length;
+      const all = radioNames.length + fieldIds.length;
+      progressBar.style.width = (n / all * 100) + '%';
+      progressText.textContent = n + ' / ' + all + ' answered';
+    }
+    quizForm.addEventListener('input', updateProgress);
+    quizForm.addEventListener('change', updateProgress);
+
+    quizForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const studentName = document.getElementById('studentNameInput').value.trim();
+      let score = 0;
+      const reviewItems = [];
+
+      function addCheck(label, userDisplay, isCorrect, correctDisplay) {
+        if (isCorrect) score += 1;
+        reviewItems.push({ label: label, userDisplay: userDisplay || '—',
+          isCorrect: Boolean(isCorrect), correctDisplay: correctDisplay });
+      }
+      function sel(id, label, ans) {
+        const v = document.getElementById(id).value;
+        addCheck(label, v, v === ans, ans);
+      }
+      function radio(name, label, ans) {
+        const v = getCheckedRadioValue(name);
+        addCheck(label, choiceLabels[name][v], v === ans, choiceLabels[name][ans]);
+      }
+      function keyword(id, label, words, shown) {
+        const raw = document.getElementById(id).value.trim();
+        const n = normalizeText(raw);
+        addCheck(label, raw, words.some(function(w){ return n.indexOf(w) !== -1; }), shown);
+      }
+      function order(id, label, shown, accepted) {
+        const raw = document.getElementById(id).value.trim();
+        addCheck(label, raw, accepted.map(normalizeText).indexOf(normalizeText(raw)) !== -1, shown);
+      }
+
+      // Q1 (4)
+      sel('q1_1', 'Q1.1 (a ..... diet)', 'healthy');
+      sel('q1_2', 'Q1.2 (a hot .....)', 'country');
+      sel('q1_3', 'Q1.3 (do a ..... tomorrow)', 'race');
+      sel('q1_4', 'Q1.4 (give us .....)', 'energy');
+
+      // Q2 (6)
+      radio('q2_1', 'Q2A.1 (Fruits are .....)', 'a');
+      radio('q2_2', 'Q2A.2 (Lots of fiber in .....)', 'c');
+      keyword('q2_3', 'Q2B.3 (What are vitamins?)', ['nutrient'], 'Vitamins are nutrients in some foods.');
+      keyword('q2_4', 'Q2B.4 (Aya at breakfast)', ['apple', 'banana', 'fruit'], 'She always has fruit (an apple or a banana).');
+      keyword('q2_5', 'Q2B.5 (Why are vitamins important?)', ['strong', 'good', 'body'], "They're good for all parts of our body and make us strong.");
+      keyword('q2_6', 'Q2B.6 (How to get vitamins?)', ['fruit', 'eat'], 'We should eat lots of fruit.');
+
+      // Q3 (8)
+      radio('q3_1', 'Q3.1 (You ..... eat healthy food)', 'a');
+      radio('q3_2', 'Q3.2 (We ..... eat too much sugar)', 'b');
+      radio('q3_3', 'Q3.3 (..... I drink water?)', 'a');
+      radio('q3_4', 'Q3.4 (Should they ..... the uniform?)', 'c');
+      radio('q3_5', 'Q3.5 (You should ..... hard)', 'a');
+      radio('q3_6', 'Q3.6 (She ..... take a break)', 'c');
+      radio('q3_7', 'Q3.7 (You should ..... to your teacher)', 'a');
+      radio('q3_8', 'Q3.8 (I ..... play all night)', 'b');
+
+      // Q4 (4)
+      order('q4_1', 'Q4.1 (Calcium...)', 'Calcium is good for our bones.', ['Calcium is good for our bones']);
+      order('q4_2', 'Q4.2 (Should she...)', 'Should she eat lots of candies?', ['Should she eat lots of candies']);
+      order('q4_3', 'Q4.3 (Are there...)', 'Are there vitamins in eggs?', ['Are there vitamins in eggs']);
+      order('q4_4', 'Q4.4 (We need...)', 'We need protein to grow.', ['We need protein to grow']);
+
+      // Q5 paragraph (2): length + guiding words
+      const para = document.getElementById('q5_paragraph').value.trim();
+      const words = para ? para.split(/\s+/).length : 0;
+      const sentences = para.split(/[.!?]+/).filter(function(s){ return s.trim(); }).length;
+      const low = para.toLowerCase();
+      const used = ['fiber', 'protein', 'fat'].filter(function(w){ return low.indexOf(w) !== -1; });
+      addCheck('Q5 Paragraph (3–4 sentences, about 20 words)', words + ' words, ' + sentences + ' sentence(s)',
+        sentences >= 3 && words >= 15, 'Write 3–4 sentences (about 20 words).');
+      addCheck('Q5 Paragraph (guiding words)', used.length ? used.join(', ') : '—',
+        used.length >= 2, 'Use at least two of: fiber, protein, fats.');
+
+      const pct = Math.round(score / TOTAL * 100);
+      let emoji = '💪', msg = 'Keep practicing — look at your mistakes below and try again!';
+      if (pct >= 90) { emoji = '🏆'; msg = 'Excellent work! You are a star!'; }
+      else if (pct >= 75) { emoji = '🌟'; msg = 'Very good! Just a few mistakes to review.'; }
+      else if (pct >= 50) { emoji = '👍'; msg = 'Good try! Check the mistakes and try again.'; }
+      const stars = Math.round(score / TOTAL * 5);
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+      document.getElementById('resultMsg').textContent = msg;
+      const wrong = reviewItems.filter(function(x){ return !x.isCorrect; }).length;
+      document.getElementById('resultStats').textContent = '✓ ' + score + ' correct   ✗ ' + wrong + ' mistakes';
+
+      reviewList.innerHTML = '';
+      reviewItems.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border-2 ' + (item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/80 border-rose-200');
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2 mb-1';
+        const t = document.createElement('span'); t.className = 'font-bold text-slate-800'; t.textContent = item.label;
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold text-white ' + (item.isCorrect ? 'bg-emerald-600' : 'bg-rose-600');
+        badge.textContent = item.isCorrect ? 'Correct ✓' : 'Mistake ✗';
+        top.appendChild(t); top.appendChild(badge); card.appendChild(top);
+        function line(label, txt, cls) {
+          const p = document.createElement('p'); p.className = cls;
+          const s = document.createElement('strong'); s.textContent = label + ' ';
+          p.appendChild(s); p.appendChild(document.createTextNode(txt)); card.appendChild(p);
+        }
+        line('Your answer:', item.userDisplay, 'text-sm text-slate-700');
+        if (!item.isCorrect) line('Correct answer:', item.correctDisplay, 'text-sm text-emerald-700 font-semibold mt-1');
+        reviewList.appendChild(card);
+      });
+
+      paragraphOutput.textContent = para || '—';
+      studentSummaryName.textContent = studentName ? 'Student: ' + studentName : '';
+      scoreText.textContent = score + ' / ' + TOTAL + ' (' + pct + '%)';
+      quizForm.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    retryBtn.addEventListener('click', function() {
+      quizForm.reset();
+      updateProgress();
+      resultBox.classList.add('hidden');
+      quizForm.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
